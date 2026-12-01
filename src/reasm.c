@@ -311,12 +311,15 @@ int ip6_defrag(packetinfo *pi, const uint8_t *unfrag, uint16_t unfrag_len,
     ipfrag *f;
     uint8_t *pkt = NULL;
     uint32_t pktlen;
+    struct in6_addr src, dst;
 
     if (unfrag_len < IP6_HEADER_LEN || unfrag_len > UNFRAG_MAX || nh_at >= unfrag_len)
         return 0;
-    f = frag_find(AF_INET6, &pi->ip6->ip_src, &pi->ip6->ip_dst, id, IP_PROTO_FRAGMENT);
+    src = pi->ip6->ip_src;
+    dst = pi->ip6->ip_dst;
+    f = frag_find(AF_INET6, &src, &dst, id, IP_PROTO_FRAGMENT);
     if (!f) {
-        f = frag_new(AF_INET6, &pi->ip6->ip_src, &pi->ip6->ip_dst, id,
+        f = frag_new(AF_INET6, &src, &dst, id,
                      IP_PROTO_FRAGMENT, pi->pheader->ts.tv_sec);
         if (!f)
             return 0;
