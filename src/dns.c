@@ -1498,6 +1498,9 @@ static int out_reserve(outbuf *o, size_t need)
 }
 
 static int out_add(outbuf *o, const char *fmt, ...)
+    __attribute__((format(printf, 2, 3)));
+
+static int out_add(outbuf *o, const char *fmt, ...)
 {
     va_list ap, aq;
     int need;
@@ -2215,28 +2218,30 @@ void print_passet(pdns_record *l, pdns_asset *p, ldns_rr *rr,
             tmpTime = localtime(&l->last_seen.tv_sec);
             strftime(timestr, sizeof(timestr), "%Y-%m-%d %H:%M:%S", tmpTime);
             if (is_err_record)
-                PADD("%s.%06lu", timestr, l->last_seen.tv_usec);
+                PADD("%s.%06ld", timestr, (long)l->last_seen.tv_usec);
             else
-                PADD("%s.%06lu", timestr, p->last_seen.tv_usec);
+                PADD("%s.%06ld", timestr, (long)p->last_seen.tv_usec);
         }
         else if ((config.fieldsf & FIELD_TIMESTAMP_S) &&
                  (config.fieldsf & FIELD_TIMESTAMP_MS)) {
             if (is_err_record)
-                PADD("%lu.%06lu", l->last_seen.tv_sec, l->last_seen.tv_usec);
+                PADD("%lld.%06ld", (long long)l->last_seen.tv_sec,
+                     (long)l->last_seen.tv_usec);
             else
-                PADD("%lu.%06lu", p->last_seen.tv_sec, p->last_seen.tv_usec);
+                PADD("%lld.%06ld", (long long)p->last_seen.tv_sec,
+                     (long)p->last_seen.tv_usec);
         }
         else if (config.fieldsf & FIELD_TIMESTAMP_S) {
             if (is_err_record)
-                PADD("%lu", l->last_seen.tv_sec);
+                PADD("%lld", (long long)l->last_seen.tv_sec);
             else
-                PADD("%lu", p->last_seen.tv_sec);
+                PADD("%lld", (long long)p->last_seen.tv_sec);
         }
         else if (config.fieldsf & FIELD_TIMESTAMP_MS) {
             if (is_err_record)
-                PADD("%06lu", l->last_seen.tv_usec);
+                PADD("%06ld", (long)l->last_seen.tv_usec);
             else
-                PADD("%06lu", p->last_seen.tv_usec);
+                PADD("%06ld", (long)p->last_seen.tv_usec);
         }
 
         /* Print hostname */
