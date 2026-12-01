@@ -191,7 +191,7 @@ typedef struct _ip4_header {
     uint16_t ip_csum;                /* Checksum */
     uint32_t ip_src;                 /* Source address */
     uint32_t ip_dst;                 /* Destination address */
-} ip4_header;
+} __attribute__((packed)) ip4_header;
 
 #define IP_RF 0x8000                 /* Reserved fragment flag */
 #define IP_DF 0x4000                 /* Don't fragment flag */
@@ -213,7 +213,7 @@ typedef struct _ip6_header {
     uint8_t  hop_lmt;                /* Hop limit */
     struct in6_addr ip_src;          /* Source address */
     struct in6_addr ip_dst;          /* Destination address */
-} ip6_header;
+} __attribute__((packed)) ip6_header;
 
 /*
  * TCP header
@@ -229,7 +229,7 @@ typedef struct _tcp_header {
     uint16_t  t_win;                 /* Window */
     uint16_t  t_csum;                /* Checksum */
     uint16_t  t_urgp;                /* Urgent pointer */
-} tcp_header;
+} __attribute__((packed)) tcp_header;
 
 #define TCP_OFFSET(tcp_header)           (((tcp_header)->t_offx2 & 0xf0) >> 4)
 #define TCP_X2(tcp_header)               ((tcp_header)->t_offx2 & 0x0f)
@@ -244,7 +244,7 @@ typedef struct _udp_header {
     uint16_t dst_port;               /* Destination port */
     uint16_t len;                    /* Length of the payload */
     uint16_t csum;                   /* Checksum */
-} udp_header;
+} __attribute__((packed)) udp_header;
 
 /*
  * One direction of a TCP DNS stream. data is charged against the memory cap.

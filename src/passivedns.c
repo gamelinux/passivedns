@@ -735,8 +735,10 @@ int connection_tracking(packetinfo *pi)
     uint32_t hash;
 
     if(af == AF_INET6){
-        ip_src = &PI_IP6SRC(pi);
-        ip_dst = &PI_IP6DST(pi);
+        ips = PI_IP6SRC(pi);
+        ipd = PI_IP6DST(pi);
+        ip_src = &ips;
+        ip_dst = &ipd;
     }
     else {
 #ifdef BSD_DERIVED
