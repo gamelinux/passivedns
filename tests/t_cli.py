@@ -164,6 +164,8 @@ def workers_daemon_lives():
     """
     sudo = []
     if os.geteuid() != 0:
+        if shutil.which("sudo") is None:
+            return 2, "", ""
         probe = subprocess.run(["sudo", "-n", "true"], capture_output=True)
         if probe.returncode != 0:
             return 2, "", ""
