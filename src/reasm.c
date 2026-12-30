@@ -390,9 +390,11 @@ static int from_originator(packetinfo *pi)
 
     if (!cxt)
         return 1;
-    if (pi->af == AF_INET6)
-        return CMP_ADDR6(&cxt->s_ip, &PI_IP6SRC(pi)) &&
+    if (pi->af == AF_INET6) {
+        struct in6_addr src = PI_IP6SRC(pi);
+        return CMP_ADDR6(&cxt->s_ip, &src) &&
                CMP_PORT(cxt->s_port, pi->s_port);
+    }
     if (!pi->ip4)
         return 1;
     return CMP_ADDR4(&cxt->s_ip, pi->ip4->ip_src) &&
